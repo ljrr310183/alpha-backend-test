@@ -1,0 +1,57 @@
+{
+  "name": "alpha-backend",
+  "main": "main.ts",
+  "version": "1.0.1",
+  "author": "EyegazerLabs",
+  "description": "App for ",
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/node": "^25.3.3",
+    "concurrently": "^9.2.1",
+    "electron": "^40.6.1",
+    "electron-builder": "^26.8.1",
+    "electron-reload": "^2.0.0-alpha.1",
+    "nodemon": "^3.1.14",
+    "tsx": "^4.7.0"
+  },
+  "dependencies": {
+    "electron-log": "^5.4.3",
+    "electron-updater": "^6.8.3"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon",
+    "start": "electron .",
+    "compile": "electron-builder",
+    "publish": "electron-builder -p always"
+  },
+  "build": {
+    "appId": "com.eyegazerlabs.alpha-backend",
+    "productName": "Alpha Backend",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis",
+      "sign": null,
+      "arch": [
+        "x64"
+      ]
+    },
+    "nsis": {
+      "oneClick": false
+    },
+    "repository": {
+      "type": "git",
+      "url": "https://github.com/EyegazerLabs/Alpha-Backend.git"
+    },
+    "updater": {
+      "provider": "generic",
+      "url": "https://github.com/EyegazerLabs/Alpha-Backend/releases"
+    }
+  }
+}
