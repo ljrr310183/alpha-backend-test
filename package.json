@@ -88,9 +88,12 @@
     "nsis": {
       "oneClick": false
     },
-    "publish": {
-      "provider": "generic",
-      "url": "https://github.com/EyegazerLabs/Alpha-Backend/releases"
-    }
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "EyegazerLabs",
+        "repo": "Alpha-Backend"
+      }
+    ]
   }
 }
