@@ -1,0 +1,31 @@
+{
+  "appId": "com.eyegazerlabs.alphabackend",
+  "productName": "Alpha Backend",
+  "directories": {
+    "output": "dist"
+  },
+  "files": [
+    "main.ts",
+    "preload.ts",
+    "src/**/*",
+    "node_modules/**/*",
+    "package.json"
+  ],
+  "mac": {
+    "category": "public.app-category.developer-tools",
+    "target": "dmg"
+  },
+  "win": {
+    "target": "nsis",
+    "icon": "assets/icon.ico"
+  },
+  "linux": {
+    "target": "AppImage",
+    "category": "Development"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true
+  }
+}

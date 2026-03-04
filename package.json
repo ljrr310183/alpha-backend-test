@@ -3,20 +3,45 @@
   "main": "main.ts",
   "version": "1.0.1",
   "author": "EyegazerLabs",
-  "description": "App for ",
+  "description": "Cross-platform desktop application built with Electron and TypeScript, featuring automatic updates, a modern React UI, and accessibility-focused design for users who operate the interface with a mouse or other pointing device.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EyegazerLabs/Alpha-Backend.git"
+  },
+  "keywords": [
+    "electron",
+    "typescript",
+    "auto-updater",
+    "react",
+    "desktop-app",
+    "cross-platform",
+    "windows",
+    "eyegazerlabs",
+    "electron-builder",
+    "auto-update",
+    "accessibility",
+    "motor-disability"
+  ],
   "devDependencies": {
-    "@types/bun": "latest",
+    "@types/bun": "^1.3.10",
     "@types/node": "^25.3.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/ws": "^8.18.1",
     "concurrently": "^9.2.1",
     "electron": "^40.6.1",
     "electron-builder": "^26.8.1",
     "electron-reload": "^2.0.0-alpha.1",
     "nodemon": "^3.1.14",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
     "tsx": "^4.7.0"
   },
   "dependencies": {
     "electron-log": "^5.4.3",
-    "electron-updater": "^6.8.3"
+    "electron-updater": "^6.8.3",
+    "lucide-react": "^0.576.0",
+    "ws": "^8.19.0"
   },
   "peerDependencies": {
     "typescript": "^5"
@@ -24,32 +49,46 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "nodemon",
+    "dev:ui": "cp src/index.html dist/index.html && bun build ./src/index.tsx --outdir ./dist --watch",
+    "dev:preload": "bun build ./preload.ts --outfile ./preload.cjs --external electron --watch",
+    "dev:electron": "nodemon",
+    "dev": "concurrently \"npm run dev:ui\" \"npm run dev:preload\" \"npm run dev:electron\"",
     "start": "electron .",
-    "compile": "electron-builder",
-    "publish": "electron-builder -p always"
+    "build:ui": "bun build ./src/index.tsx --outdir ./dist && cp src/index.html dist/index.html",
+    "build:preload": "bun build ./preload.ts --outfile ./preload.cjs --external electron",
+    "build": "rm -rf dist && npm run build:ui && npm run build:preload && electron-builder",
+    "release": "npm version patch && npm run build",
+    "publish": "npm run release && electron-builder -p always"
   },
   "build": {
     "appId": "com.eyegazerlabs.alpha-backend",
     "productName": "Alpha Backend",
     "directories": {
-      "output": "dist"
+      "output": "release"
     },
+    "files": [
+      "dist/**/*",
+      "src/**/*",
+      "main.ts",
+      "ipc-handlers.ts",
+      "preload.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "server.exe",
+        "to": "server.exe"
+      }
+    ],
     "win": {
       "target": "nsis",
-      "sign": null,
-      "arch": [
-        "x64"
-      ]
+      "forceCodeSigning": false,
+      "defaultArch": "x64"
     },
     "nsis": {
       "oneClick": false
     },
-    "repository": {
-      "type": "git",
-      "url": "https://github.com/EyegazerLabs/Alpha-Backend.git"
-    },
-    "updater": {
+    "publish": {
       "provider": "generic",
       "url": "https://github.com/EyegazerLabs/Alpha-Backend/releases"
     }

@@ -137,3 +137,19 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+dist
+release
+api
+server.exe
+server/dist
+server/build
+# Python específicas
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entornos Virtuales (por si luego los usas)
+venv/
+env/
+.env_python/
+docs

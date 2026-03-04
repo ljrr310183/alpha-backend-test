@@ -1,0 +1,10 @@
+{
+  "recommendations": [
+    "ms-vscode.vscode-typescript-next",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "ms-vscode.js-debug",
+    "ms-vscode.vscode-json"
+  ],
+  "unwantedRecommendations": []
+}
