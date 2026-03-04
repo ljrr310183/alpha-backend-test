@@ -52,14 +52,14 @@
     "dev:ui": "cp src/index.html dist/index.html && bun build ./src/index.tsx --outdir ./dist --watch",
     "dev:preload": "bun build ./preload.ts --outfile ./preload.cjs --external electron --watch",
     "dev:electron": "nodemon",
-    "dev": "concurrently \"npm run dev:ui\" \"npm run dev:preload\" \"npm run dev:electron\"",
+    "dev": "concurrently \"bun run dev:ui\" \"bun run dev:preload\" \"bun run dev:electron\"",
     "start": "electron .",
     "build:ui": "bun build ./src/index.tsx --outdir ./dist && cp src/index.html dist/index.html",
     "build:preload": "bun build ./preload.ts --outfile ./preload.cjs --external electron",
-    "build": "rm -rf dist && npm run build:ui && npm run build:preload && electron-builder",
-    "release": "npm version patch && npm run build",
-    "publish": "npm run release && electron-builder -p always",
-    "publish:alpha": "node -e \"var e=Object.assign({},process.env); e.GH_TOKEN=e.GH_TOKEN_ALPHA||e.GH_TOKEN; require('child_process').execSync('npm run release && npx electron-builder -p always', {stdio:'inherit', env:e, shell:true})\""
+    "build": "rm -rf dist && bun run build:ui && bun run build:preload && electron-builder",
+    "release": "npm version patch && bun run build",
+    "publish": "bun run release && electron-builder -p always",
+    "publish:alpha": "node -e \"var e=Object.assign({},process.env); e.GH_TOKEN=e.GH_TOKEN_ALPHA||e.GH_TOKEN; require('child_process').execSync('bun run release && bunx electron-builder -p always', {stdio:'inherit', env:e, shell:true})\""
   },
   "build": {
     "appId": "com.eyegazerlabs.alpha-backend",
