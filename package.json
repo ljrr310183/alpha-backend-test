@@ -58,7 +58,8 @@
     "build:preload": "bun build ./preload.ts --outfile ./preload.cjs --external electron",
     "build": "rm -rf dist && npm run build:ui && npm run build:preload && electron-builder",
     "release": "npm version patch && npm run build",
-    "publish": "npm run release && electron-builder -p always"
+    "publish": "npm run release && electron-builder -p always",
+    "publish:alpha": "node -e \"var e=Object.assign({},process.env); e.GH_TOKEN=e.GH_TOKEN_ALPHA||e.GH_TOKEN; require('child_process').execSync('npm run release && npx electron-builder -p always', {stdio:'inherit', env:e, shell:true})\""
   },
   "build": {
     "appId": "com.eyegazerlabs.alpha-backend",
