@@ -73,10 +73,7 @@ function App() {
     window.electronAPI.onUpdateAvailable((message: string) => {
       setStatusMessage(`Info: ${message}`);
       setUpdateAvailableState(true);
-    });
-
-    setUpdateAvailableState(true);
-    setStatusMessage("Hay una nueva versión disponible!!!");
+    });    
 
     return () => {
       window.electronAPI.removeAllUpdateListeners();
