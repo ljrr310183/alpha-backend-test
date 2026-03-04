@@ -1,7 +1,7 @@
 {
   "name": "alpha-backend",
   "main": "main.ts",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "author": "EyegazerLabs",
   "description": "Cross-platform desktop application built with Electron and TypeScript, featuring automatic updates, a modern React UI, and accessibility-focused design for users who operate the interface with a mouse or other pointing device.",
   "repository": {
