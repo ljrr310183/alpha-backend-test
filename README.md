@@ -112,11 +112,23 @@ This command:
 bun run release
 ```
 
-### Publish (release + upload)
+### Publish (release + upload a GitHub Releases)
+
+1. Crea un [Personal Access Token](https://github.com/settings/tokens) con scope `repo`.
+2. Define la variable de entorno (Windows: `set GH_TOKEN=tu_token`; Linux/macOS: `export GH_TOKEN=tu_token`).
+3. Ejecuta:
 
 ```bash
 bun run publish
 ```
+
+Para publicar en canal alpha (usa `GH_TOKEN_ALPHA` si está definido, si no `GH_TOKEN`):
+
+```bash
+bun run publish:alpha
+```
+
+El build usa el repo definido en `package.json` → `build.publish` (owner/repo). Si no tienes `server.exe` en la raíz, el build sigue funcionando; la app empaquetada omitirá el arranque del servidor si no encuentra el binario.
 
 ## IPC API
 

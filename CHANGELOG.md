@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `.env.example` documenting `GH_TOKEN` and `GH_TOKEN_ALPHA` for electron-builder publish to GitHub Releases.
+- `electron-builder.config.cjs`: build config that adds `extraResources` (server.exe) only when the file exists, so build and publish succeed without it.
+
+### Changed
+
+- Build publish target aligned with repository: `build.publish` now uses `owner: ljrr310183`, `repo: alpha-backend-test`.
+- Scripts `build`, `publish`, and `publish:alpha` use `electron-builder -c electron-builder.config.cjs`.
+- README: publish section updated with GH_TOKEN steps and note about optional server.exe.
+
+### Fixed
+
+- Publish flow no longer fails when `server.exe` is missing; build completes and installer is published.
+- App no longer crashes when packaged without server.exe: `initServer` checks `fs.existsSync(serverPath)` before spawn and resolves without starting the server.
+
 ## [1.0.2] - 2026-03-03
 
 ### Added

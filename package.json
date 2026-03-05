@@ -56,10 +56,10 @@
     "start": "electron .",
     "build:ui": "bun build ./src/index.tsx --outdir ./dist && cp src/index.html dist/index.html",
     "build:preload": "bun build ./preload.ts --outfile ./preload.cjs --external electron",
-    "build": "rm -rf dist && bun run build:ui && bun run build:preload && electron-builder",
+    "build": "rm -rf dist && bun run build:ui && bun run build:preload && electron-builder -c electron-builder.config.cjs",
     "release": "npm version patch && bun run build",
-    "publish": "bun run release && electron-builder -p always",
-    "publish:alpha": "node -e \"var e=Object.assign({},process.env); e.GH_TOKEN=e.GH_TOKEN_ALPHA||e.GH_TOKEN; require('child_process').execSync('bun run release && bunx electron-builder -p always', {stdio:'inherit', env:e, shell:true})\""
+    "publish": "bun run release && electron-builder -c electron-builder.config.cjs -p always",
+    "publish:alpha": "node -e \"var e=Object.assign({},process.env); e.GH_TOKEN=e.GH_TOKEN_ALPHA||e.GH_TOKEN; require('child_process').execSync('bun run release && bunx electron-builder -c electron-builder.config.cjs -p always', {stdio:'inherit', env:e, shell:true})\""
   },
   "build": {
     "appId": "com.eyegazerlabs.alpha-backend",
@@ -75,12 +75,6 @@
       "preload.cjs",
       "package.json"
     ],
-    "extraResources": [
-      {
-        "from": "server.exe",
-        "to": "server.exe"
-      }
-    ],
     "win": {
       "target": "nsis",
       "forceCodeSigning": false,
@@ -92,8 +86,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "EyegazerLabs",
-        "repo": "Alpha-Backend"
+        "owner": "ljrr310183",
+        "repo": "alpha-backend-test"
       }
     ]
   }

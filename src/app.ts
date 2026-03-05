@@ -1,5 +1,6 @@
 import {BrowserWindow, type App} from "electron";
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -45,6 +46,10 @@ const initServer = (application: App): Promise<void> => {
     if (!application.isPackaged) return resolve();
 
     const serverPath = path.join(process.resourcesPath, 'server.exe');
+    if (!fs.existsSync(serverPath)) {
+      console.warn('[WS Server] server.exe no encontrado en resources; omitiendo arranque.');
+      return resolve();
+    }
     pythonServer = spawn(serverPath, [], { stdio: 'pipe', detached: false });
 
     // Timeout de seguridad: PyInstaller puede no emitir stdout
