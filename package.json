@@ -6,7 +6,7 @@
   "description": "Cross-platform desktop application built with Electron and TypeScript, featuring automatic updates, a modern React UI, and accessibility-focused design for users who operate the interface with a mouse or other pointing device.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/EyegazerLabs/Alpha-Backend.git"
+    "url": "https://github.com/ljrr310183/alpha-backend-test.git"
   },
   "keywords": [
     "electron",
