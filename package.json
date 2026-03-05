@@ -3,11 +3,7 @@
   "main": "main.ts",
   "version": "1.0.12",
   "author": "EyegazerLabs",
-  "description": "Cross-platform desktop application built with Electron and TypeScript, featuring automatic updates, a modern React UI, and accessibility-focused design for users who operate the interface with a mouse or other pointing device.",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ljrr310183/alpha-backend-test.git"
-  },
+  "description": "Cross-platform desktop application built with Electron and TypeScript, featuring automatic updates, a modern React UI, and accessibility-focused design for users who operate the interface with a mouse or other pointing device.",  
   "keywords": [
     "electron",
     "typescript",
@@ -61,27 +57,24 @@
     "publish": "bun run release && electron-builder -c electron-builder.config.cjs -p always",
     "publish:alpha": "node -e \"var e=Object.assign({},process.env); e.GH_TOKEN=e.GH_TOKEN_ALPHA||e.GH_TOKEN; require('child_process').execSync('bun run release && bunx electron-builder -c electron-builder.config.cjs -p always', {stdio:'inherit', env:e, shell:true})\""
   },
+  "publish": [
+    {
+      "provider": "github",
+      "owner": "Kamuxx",
+      "repo": "chatapp-electron"
+    }
+  ],
   "build": {
-    "appId": "com.eyegazerlabs.alpha-backend",
-    "productName": "Alpha Backend",
-    "directories": {
-      "output": "release"
-    },
-    "files": [
-      "dist/**/*",
-      "src/**/*",
-      "main.ts",
-      "ipc-handlers.ts",
-      "preload.cjs",
-      "package.json"
-    ],
+    "appId": "com.github.ljrr310183.alphabackendtest",
+    "productName": "Alpha Backend Test",
     "win": {
-      "target": "nsis",
-      "forceCodeSigning": false,
-      "defaultArch": "x64"
+      "target": "nsis"
     },
     "nsis": {
       "oneClick": false
+    },
+    "directories": {
+      "output": "release"
     },
     "publish": [
       {
@@ -90,5 +83,9 @@
         "repo": "alpha-backend-test"
       }
     ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ljrr310183/alpha-backend-test.git"
   }
 }
